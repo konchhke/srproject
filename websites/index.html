@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SR Group — Construction Material &amp; Innovation Solution</title>
+  <meta name="description" content="Choose your SR company site: SR Construction Material or SR Innovation Solution — Xypex Authorized Reseller in Cambodia.">
+  <link rel="icon" type="image/png" href="inno/img/logo-sr-blue.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b1218;
+      --ink-soft: #15202a;
+      --paper: #eef3f7;
+      --muted: #8aa0b2;
+      --inno: #20ace4;
+      --inno-deep: #0e7eb0;
+      --const: #c4a46a;
+      --const-deep: #9f8054;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Space Grotesk", "Noto Sans Khmer", sans-serif;
+      color: var(--paper);
+      background: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .portal {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      isolation: isolate;
+    }
+
+    .portal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(115deg, rgba(11, 18, 24, 0.72) 0%, rgba(11, 18, 24, 0.45) 48%, rgba(11, 18, 24, 0.78) 100%),
+        url("const/images/hero-payab-slab.jpg") center / cover no-repeat;
+    }
+
+    .portal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 55% 45% at 18% 80%, rgba(32, 172, 228, 0.22), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 85% 20%, rgba(196, 164, 106, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .brand-bar {
+      padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 5vw, 4rem) 0;
+      animation: rise 0.8s ease both;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-copy strong {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+      max-width: 72rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+      margin-bottom: 1rem;
+      animation: rise 0.9s ease 0.1s both;
+    }
+
+    .hero p {
+      max-width: 36rem;
+      color: rgba(238, 243, 247, 0.78);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      line-height: 1.55;
+      margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+      animation: rise 0.9s ease 0.2s both;
+    }
+
+    .sites {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      animation: rise 1s ease 0.32s both;
+    }
+
+    .site-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 11.5rem;
+      padding: 1.35rem 1.4rem;
+      border: 1px solid rgba(238, 243, 247, 0.14);
+      background: rgba(11, 18, 24, 0.55);
+      backdrop-filter: blur(10px);
+      color: inherit;
+      text-decoration: none;
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.35s ease, background 0.35s ease;
+    }
+
+    .site-link::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      transform: scaleX(0.35);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .site-link.inno::before {
+      background: linear-gradient(90deg, var(--inno), var(--inno-deep));
+    }
+
+    .site-link.const::before {
+      background: linear-gradient(90deg, var(--const), var(--const-deep));
+    }
+
+    .site-link:hover,
+    .site-link:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(238, 243, 247, 0.35);
+      background: rgba(21, 32, 42, 0.78);
+      outline: none;
+    }
+
+    .site-link:hover::before,
+    .site-link:focus-visible::before {
+      transform: scaleX(1);
+    }
+
+    .site-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .site-link.inno .site-kicker {
+      color: var(--inno);
+    }
+
+    .site-link.const .site-kicker {
+      color: var(--const);
+    }
+
+    .site-name {
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .site-desc {
+      color: rgba(238, 243, 247, 0.68);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+
+    .site-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .site-cta svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .site-link:hover .site-cta svg,
+    .site-link:focus-visible .site-cta svg {
+      transform: translateX(4px);
+    }
+
+    .foot {
+      padding: 0 clamp(1.25rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2rem);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      animation: rise 1s ease 0.4s both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .sites {
+        grid-template-columns: 1fr;
+      }
+
+      .site-link {
+        min-height: 9.5rem;
+      }
+
+      .hero h1 {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal">
+    <header class="brand-bar">
+      <a class="brand-mark" href="index.html" aria-label="SR Group home">
+        <img src="inno/img/logo-sr-blue.png" alt="SR logo">
+        <span class="brand-copy">
+          <strong>SR Group</strong>
+          <span>Cambodia</span>
+        </span>
+      </a>
+    </header>
+
+    <main class="hero">
+      <h1>Build with the right SR.</h1>
+      <p>Two specialized companies under one group — materials supply and crystalline waterproofing innovation across Cambodia.</p>
+
+      <div class="sites">
+        <a class="site-link inno" href="inno/index.html">
+          <span class="site-kicker">Xypex Authorized Reseller</span>
+          <span class="site-name">SR Innovation Solution</span>
+          <span class="site-desc">Crystalline concrete waterproofing, engineering support, and nationwide project delivery.</span>
+          <span class="site-cta">
+            Enter site
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2.5 8h9.2L8.1 4.4l.9-.9L14 8l-5 4.5-.9-.9L11.7 8H2.5z"/></svg>
+          </span>
+        </a>
+
+        <a class="site-link const" href="const/index.html">
+          <span class="site-kicker">Building Supply</span>
+          <span class="site-name">SR Construction Material</span>
+          <span class="site-desc">Conch cement, coatings, sanitary ware, and construction materials for Cambodia’s sites.</span>
+          <span class="site-cta">
+            Enter site
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2.5 8h9.2L8.1 4.4l.9-.9L14 8l-5 4.5-.9-.9L11.7 8H2.5z"/></svg>
+          </span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p>SR Construction Material · SR Innovation Solution</p>
+    </footer>
+  </div>
+</body>
+</html>

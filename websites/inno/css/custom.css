@@ -1,0 +1,1107 @@
+/* ==========================================================================
+   SR Innovation Solution Co., Ltd. — Xypex Authorized Reseller (Cambodia)
+   Custom Overrides on Archite Home Three Template
+   ========================================================================== */
+
+:root {
+    /* Extracted from logo-sr-blue.png */
+    --brand-color: #20ACE4;
+    --sr-blue: #20ACE4;
+    --sr-blue-dark: #0E7EB0;
+    --sr-blue-deep: #065A82;
+    --black-color: #101010;
+    --body-text-color: #535353;
+    --body-text-color-two: #202020;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Khmer Typography Support */
+html[lang="km"] body,
+html[lang="km"] h1, html[lang="km"] .h1,
+html[lang="km"] h2, html[lang="km"] .h2,
+html[lang="km"] h3, html[lang="km"] .h3,
+html[lang="km"] h4, html[lang="km"] .h4,
+html[lang="km"] h5, html[lang="km"] .h5,
+html[lang="km"] h6, html[lang="km"] .h6,
+html[lang="km"] p, html[lang="km"] .p,
+html[lang="km"] a, html[lang="km"] span, html[lang="km"] button {
+    font-family: 'Noto Sans Khmer', 'Space Grotesk', sans-serif !important;
+    letter-spacing: 0 !important;
+}
+
+html[lang="km"] .banner-onecontent-left h1 {
+    font-size: 62px;
+    line-height: 1.3;
+}
+
+html[lang="km"] h2,
+html[lang="km"] .h2 {
+    font-size: 40px;
+    line-height: 1.4;
+}
+
+html[lang="km"] .page-title-stroke {
+    font-size: 72px;
+}
+
+/* Preloader — logo instead of spinner */
+#preloader {
+    background-color: var(--black-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#preloader.is-hidden,
+#preloader[aria-hidden="true"] {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* Closed offcanvas must never intercept nav clicks */
+.desktop-menu-offcanvas .offcanvas:not(.show) {
+    pointer-events: none !important;
+}
+
+.desktop-menu-offcanvas .offcanvas.show {
+    pointer-events: auto;
+}
+
+#preloader #preloader-inner {
+    position: static;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    animation: none;
+}
+
+#preloader #preloader-inner:before,
+#preloader #preloader-inner:after {
+    content: none;
+    display: none;
+    animation: none;
+}
+
+.preloader-logo {
+    width: 180px;
+    height: auto;
+    display: block;
+    animation: preloader-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes preloader-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+/* Header & Logo */
+.header-logo {
+    max-height: 90px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-logo {
+    max-height: 56px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Keep absolute header above page-hero / banner so nav stays clickable */
+.header.home-three-header,
+.header.inner-header {
+    z-index: 1030 !important;
+    pointer-events: auto;
+}
+
+.header-horizontal-menu {
+    display: none;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0 28px 0 0;
+    padding: 0;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+.header-horizontal-menu a {
+    font-family: 'Space Grotesk', 'Noto Sans Khmer', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--black-color);
+    text-decoration: none;
+    transition: color 0.25s ease;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.header-horizontal-menu a:hover,
+.header-horizontal-menu a.active {
+    color: var(--brand-color);
+}
+
+.header-horizontal-menu a.active {
+    position: relative;
+}
+
+.header-horizontal-menu a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    height: 2px;
+    background: var(--brand-color);
+}
+
+/* Inner pages use dark page-hero — keep nav readable */
+.header.inner-header .header-horizontal-menu a {
+    color: #ffffff;
+}
+
+.header.inner-header .header-horizontal-menu a:hover,
+.header.inner-header .header-horizontal-menu a.active {
+    color: var(--brand-color);
+}
+
+.header.inner-header .lang-switcher {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.header.inner-header .lang-switcher .lang-btn {
+    color: #ffffff;
+}
+
+.header.inner-header .lang-switcher .lang-btn.active {
+    background: #ffffff;
+    color: var(--black-color);
+}
+
+@media (min-width: 1200px) {
+    .header-horizontal-menu {
+        display: flex;
+    }
+
+    .desktop-menu-offcanvas > .off-canvas-icon {
+        display: none;
+    }
+
+    .lang-switcher {
+        margin-right: 0;
+    }
+}
+
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(16, 16, 16, 0.08);
+    border: 1px solid rgba(16, 16, 16, 0.14);
+    border-radius: 999px;
+    padding: 3px;
+    margin-right: 22px;
+    backdrop-filter: blur(6px);
+}
+
+.lang-switcher .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--black-color);
+    font-family: 'Space Grotesk', 'Noto Sans Khmer', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    line-height: 1.2;
+}
+
+.lang-switcher .lang-btn.active {
+    background: var(--black-color);
+    color: #ffffff;
+}
+
+.lang-switcher .lang-btn:hover:not(.active) {
+    color: var(--brand-color);
+}
+
+/* Offcanvas Navigation Enhancements */
+.offcanvas-contact-box {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(16, 16, 16, 0.12);
+}
+
+.offcanvas-contact-box a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--black-color);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+.offcanvas-contact-box a:hover {
+    color: var(--brand-color);
+}
+
+/* Banner Three Refinements */
+.banner-three {
+    min-height: 100vh;
+    background-image: linear-gradient(90deg, rgba(244, 246, 248, 0.94) 0%, rgba(244, 246, 248, 0.80) 48%, rgba(244, 246, 248, 0.12) 100%), url(../img/bannerThreeBg.jpg);
+    background-blend-mode: normal;
+    background-position: center right;
+    background-size: cover;
+}
+
+.banner-onecontent-left h1 {
+    font-size: 86px;
+}
+
+.banner-tagline-khmer {
+    display: inline-block;
+    font-family: 'Noto Sans Khmer', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sr-blue-dark);
+    background: rgba(25, 160, 219, 0.12);
+    border-left: 3px solid var(--sr-blue);
+    padding: 6px 14px;
+    margin-bottom: 24px;
+}
+
+.floating-contact-box a {
+    color: var(--black-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.floating-contact-box a:hover {
+    color: var(--brand-color);
+}
+
+.floating-social-box a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.floating-social-box a:hover {
+    color: var(--brand-color);
+}
+
+/* Experience / About Section */
+.experience-one-img-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+}
+
+.experience-one-img-main {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 24px 60px rgba(16, 16, 16, 0.14);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -22px;
+    left: 24px;
+    background: var(--black-color);
+    color: #ffffff;
+    padding: 16px 24px;
+    border-left: 4px solid var(--sr-blue);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.experience-badge .badge-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--brand-color);
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.experience-badge .badge-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.phone-link {
+    text-decoration: none;
+}
+
+.phone-link:hover .experience-contact-number {
+    color: var(--brand-color);
+}
+
+/* Services Three — Xypex Product Portfolio Cards */
+.services-three .service-two-card {
+    min-height: 455px;
+    padding: 36px 32px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.services-three .service-two-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--brand-color);
+}
+
+.product-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.product-pail-img {
+    height: 112px;
+    width: auto !important;
+    max-width: 110px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+    transition: transform 0.35s ease;
+}
+
+.service-two-card:hover .product-pail-img {
+    transform: scale(1.06) translateY(-4px);
+}
+
+.product-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(32, 172, 228, 0.45);
+    color: var(--brand-color);
+    margin-bottom: 12px;
+}
+
+.services-three .service-two-stroke-absolute {
+    position: static !important;
+    margin: 0 !important;
+    line-height: 1;
+    font-size: 62px;
+}
+
+.services-three .serivice-three-contents {
+    padding-top: 8px;
+}
+
+/* Home projects cards — scoped so portfolio page keeps Archite layout */
+.project-container-three {
+    width: 100%;
+    max-width: 560px;
+}
+
+.project-container-three .project-img-ontainer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #141414;
+    aspect-ratio: 16 / 11;
+    box-shadow: 0 18px 48px rgba(16, 16, 16, 0.12);
+    border: 1px solid rgba(16, 16, 16, 0.06);
+}
+
+.project-container-three .project-img-ontainer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        rgba(16, 16, 16, 0.08) 0%,
+        rgba(16, 16, 16, 0.18) 45%,
+        rgba(16, 16, 16, 0.72) 100%
+    );
+    opacity: 0.55;
+    transition: opacity 0.4s ease;
+}
+
+.project-container-three .project-img-ontainer::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: auto;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    height: 4px;
+    border-radius: 0;
+    background: var(--brand-color);
+    z-index: 2;
+    transition: height 0.35s ease, background-color 0.35s ease;
+}
+
+.project-container-three .project-img-ontainer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+    filter: saturate(0.92) contrast(1.04);
+    transition: transform 0.7s ease, filter 0.4s ease;
+}
+
+.project-container-three .project-img-ontainer:hover::before {
+    opacity: 1;
+    background-color: transparent;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 90, 130, 0.18) 0%,
+        rgba(16, 16, 16, 0.35) 40%,
+        rgba(16, 16, 16, 0.82) 100%
+    );
+}
+
+.project-container-three .project-img-ontainer:hover::after {
+    height: 6px;
+    background: var(--brand-color);
+}
+
+.project-container-three .project-img-ontainer:hover img {
+    transform: scale(1.04);
+    filter: saturate(1.05) contrast(1.06);
+}
+
+.project-container-three .project-img-ontainer .project-btn {
+    right: auto;
+    left: 24px;
+    bottom: 22px;
+    opacity: 1;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #ffffff !important;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateY(6px);
+    transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.project-container-three .project-img-ontainer .project-btn i {
+    color: var(--brand-color);
+    transition: transform 0.35s ease;
+}
+
+.project-container-three .project-img-ontainer:hover .project-btn {
+    bottom: 22px;
+    opacity: 1;
+    transform: translateY(0);
+    color: #ffffff !important;
+}
+
+.project-container-three .project-img-ontainer:hover .project-btn i {
+    transform: translateX(4px);
+}
+
+.project-container-three > .ps-4 {
+    margin-top: 22px;
+    padding-left: 18px !important;
+    border-left: 3px solid var(--brand-color);
+}
+
+.project-meta {
+    font-size: 14px;
+    color: var(--body-text-color);
+    margin-top: 6px;
+}
+
+@media (max-width: 767px) {
+    .project-container-three .project-img-ontainer {
+        aspect-ratio: 4 / 3;
+    }
+
+    .project-container-three .project-img-ontainer .project-btn {
+        left: 16px;
+        bottom: 16px;
+        font-size: 12px;
+    }
+}
+
+/* Projects page (Archite portfolio template) */
+.projects-page .inner-page-banner {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+        url("../img/innerPageBannerBg.jpg");
+    background-blend-mode: normal;
+}
+
+.projects-page .projects-one-item .project-img-ontainer {
+    overflow: hidden;
+    background: #141414;
+}
+
+.projects-page .projects-one-item .project-img-ontainer img {
+    object-fit: cover;
+    object-position: center;
+    max-width: 100%;
+}
+
+.projects-page .projects-text-stroke:hover {
+    -webkit-text-stroke-color: var(--brand-color);
+}
+
+@media (max-width: 991px) {
+    .projects-page .ml-100 {
+        margin-left: 0 !important;
+    }
+
+    .projects-page .home-one-portfolio-first-img,
+    .projects-page .home-one-portfolio-second-img,
+    .projects-page .home-one-portfolio-third-img,
+    .projects-page .home-one-portfolio-fourth-img,
+    .projects-page .home-one-portfolio-fifth-img,
+    .projects-page .home-one-portfolio-sixth-img {
+        width: 100% !important;
+        height: 420px !important;
+    }
+}
+
+@media (max-width: 575px) {
+    .projects-page .home-one-portfolio-first-img,
+    .projects-page .home-one-portfolio-second-img,
+    .projects-page .home-one-portfolio-third-img,
+    .projects-page .home-one-portfolio-fourth-img,
+    .projects-page .home-one-portfolio-fifth-img,
+    .projects-page .home-one-portfolio-sixth-img {
+        height: 300px !important;
+    }
+}
+
+/* Counts Section Label Wrapping */
+.count-one .counter-container {
+    padding-right: 28px;
+}
+
+.count-one .counter-container .h4 {
+    font-size: 20px;
+    line-height: 1.35;
+    margin-top: 8px;
+}
+
+/* Clients / Partners Strip */
+.clients-logo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px 12px;
+    border: 1px solid rgba(16, 16, 16, 0.08);
+    background: #ffffff;
+    min-height: 155px;
+    height: 100%;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.clients-logo-card:hover {
+    border-color: var(--brand-color);
+    transform: translateY(-4px);
+}
+
+.clients-logo-img {
+    height: 68px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.clients-wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    color: var(--black-color);
+    padding: 16px 8px;
+    margin-bottom: 8px;
+}
+
+.clients-wordmark.xypex-mark {
+    color: var(--sr-blue-dark);
+    font-size: 24px;
+    letter-spacing: 0.14em;
+}
+
+/* Why Choose Us — Crystalline Technology Mechanism */
+.why-choose-us-two .why-choose-two-right-col {
+    padding-left: 48px;
+}
+
+@media (max-width: 1199px) {
+    .why-choose-us-two .why-choose-two-right-col {
+        padding-left: 0;
+    }
+}
+
+.why-choose-two-left-col .hover-img-container {
+    background: #ffffff;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.why-choose-us-two .why-choose-two-left-col .hover-img-container img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.sem-caption {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 14px;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .why-choose-us-two .why-choose-two-left-col .hover-img-container img {
+        height: 420px;
+    }
+}
+
+/* Team / Heritage Timeline Carousel */
+.team-one-item .team-img {
+    height: 410px;
+    overflow: hidden;
+    background: #141414;
+}
+
+.team-one-item .team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-one-card-info {
+    background: linear-gradient(0deg, rgba(16, 16, 16, 0.92) 0%, rgba(16, 16, 16, 0.65) 75%, rgba(16, 16, 16, 0) 100%);
+    width: 100%;
+    left: 0 !important;
+    bottom: 0 !important;
+    padding: 28px 24px 22px !important;
+}
+
+.team-one-card-info .p {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.milestone-year {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--brand-color);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+/* Intro Building Showcase Banner */
+.video-thumbnail-two-container {
+    background-image: linear-gradient(rgba(16, 16, 16, 0.45), rgba(16, 16, 16, 0.58)), url(../img/building-applications.jpg) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    position: relative;
+}
+
+.showcase-overlay-label {
+    color: #ffffff;
+    font-family: 'Space Grotesk', 'Noto Sans Khmer', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    margin-top: 24px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.showcase-overlay-sub {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 15px;
+    max-width: 620px;
+    margin-top: 8px;
+}
+
+/* Blogs Two — Technical Insights */
+.blogs-one-card .hover-img-container {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f2f4f7;
+}
+
+.blogs-one-card .hover-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.blogs-one-card:hover .hover-img-container img {
+    transform: scale(1.05);
+}
+
+.blogs-one-card h5 a {
+    color: var(--black-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.blogs-one-card h5 a:hover {
+    color: var(--brand-color);
+}
+
+/* Work Together CTA */
+.work-together {
+    background-image: linear-gradient(rgba(16, 16, 16, 0.72), rgba(16, 16, 16, 0.78)), url(../img/workTogetherBg.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Footer */
+.footer-email-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-email-link:hover {
+    color: var(--brand-color);
+}
+
+.footer-phone-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-phone-link:hover {
+    color: var(--brand-color);
+}
+
+.footer-nav-heading {
+    letter-spacing: 0.06em;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.footer-one-social-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.footer-social-link {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    font-size: 18px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.footer-social-link:hover {
+    background: var(--sr-blue);
+    border-color: var(--sr-blue);
+    color: #ffffff;
+}
+
+.contact-page-social {
+    border-color: rgba(16, 16, 16, 0.18);
+    color: var(--black-color);
+}
+
+.contact-page-social:hover {
+    background: var(--brand-color);
+    border-color: var(--brand-color);
+    color: #ffffff;
+}
+
+.contact-panel {
+    background: #f4f8fb;
+    border-left: 4px solid var(--brand-color);
+    padding: 36px 32px;
+    height: 100%;
+}
+
+/* Contact page (Archite contact template) */
+.contact-page .inner-page-banner {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+        url("../img/innerPageBannerBg.jpg");
+    background-blend-mode: normal;
+}
+
+.contact-page .contact-info-icon {
+    border-color: var(--brand-color);
+    color: var(--brand-color);
+}
+
+.contact-page .contact-info-icon i {
+    color: var(--brand-color);
+}
+
+.contact-page .contact-side-image {
+    height: 100%;
+    min-height: 640px;
+}
+
+.contact-page .contact-side-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 640px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.contact-page .contact-page-form .btn {
+    border: 0;
+}
+
+.contact-page .contact-page-form input:focus,
+.contact-page .contact-page-form textarea:focus {
+    box-shadow: none;
+    border-color: var(--brand-color);
+}
+
+/* Inner page hero */
+.page-hero {
+    position: relative;
+    z-index: 0;
+    padding: 160px 0 90px;
+    background:
+        linear-gradient(135deg, rgba(16, 16, 16, 0.88) 0%, rgba(6, 90, 130, 0.82) 55%, rgba(32, 172, 228, 0.75) 100%),
+        url("../img/company-storefront.jpg") center/cover no-repeat;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.page-hero .page-hero-kicker {
+    display: inline-block;
+    color: var(--brand-color);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.page-hero h1 {
+    color: #ffffff;
+    font-size: 56px;
+    line-height: 1.15;
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .page-hero {
+        padding: 130px 0 70px;
+    }
+    .page-hero h1 {
+        font-size: 36px;
+    }
+}
+
+.page-hero p {
+    max-width: 560px;
+    color: rgba(255, 255, 255, 0.86);
+    margin: 18px 0 0;
+}
+
+.header.inner-header {
+    position: absolute;
+}
+
+/* Banner sits under the absolute header */
+.banner-three-carousel,
+.banner-three {
+    position: relative;
+    z-index: 0;
+}
+
+/* About page (Archite about template) */
+.about-page .video-thumbnail-container {
+    background-image: url("../img/introVideoBg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.about-one-img img,
+.about-one-img-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-one-img {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+}
+
+.about-one-img-small {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    width: 240px;
+}
+
+.features-bg-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.services-faq-kicker {
+    letter-spacing: 0.08em;
+}
+
+/* Services page (Archite services template) */
+.services-page .inner-page-banner {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+        url("../img/innerPageBannerBg.jpg");
+    background-blend-mode: normal;
+}
+
+.services-archieve .service-imag {
+    height: 340px;
+    overflow: hidden;
+}
+
+.services-archieve .service-imag img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Clean Architectural Modals */
+.sr-modal .modal-content {
+    border: none;
+    border-radius: 0 !important;
+    overflow: hidden;
+}
+
+.sr-modal .modal-header {
+    background: var(--black-color);
+    color: #ffffff;
+    border-bottom: 3px solid var(--brand-color);
+    border-radius: 0 !important;
+    padding: 20px 28px;
+}
+
+.sr-modal .modal-header .btn-close {
+    filter: invert(1);
+}
+
+.sr-modal .modal-body {
+    padding: 28px;
+}
+
+.sr-modal .spec-list li {
+    margin-bottom: 10px;
+    color: var(--body-text-color-two);
+    line-height: 1.65;
+}
+
+.sr-modal .modal-product-stage {
+    background: #f5f7fa;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 240px;
+}
+
+.sr-modal .modal-product-stage img {
+    max-height: 220px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1199px) {
+    .banner-onecontent-left h1 {
+        font-size: 64px;
+    }
+    html[lang="km"] .banner-onecontent-left h1 {
+        font-size: 46px;
+    }
+}
+
+@media (max-width: 767px) {
+    .banner-onecontent-left h1 {
+        font-size: 44px;
+    }
+    html[lang="km"] .banner-onecontent-left h1 {
+        font-size: 34px;
+    }
+    .header-logo {
+        max-height: 64px;
+    }
+    .lang-switcher {
+        margin-right: 12px;
+    }
+    .lang-switcher .lang-btn {
+        padding: 4px 10px;
+        font-size: 12px;
+    }
+    .experience-one-img-main {
+        height: 380px;
+    }
+    .experience-badge {
+        position: static;
+        margin-top: 16px;
+    }
+    .video-thumbnail-two-container {
+        min-height: 360px;
+    }
+    .showcase-overlay-label {
+        font-size: 22px;
+    }
+}
